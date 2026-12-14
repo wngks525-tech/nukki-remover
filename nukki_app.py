@@ -1,5 +1,6 @@
 import io
 import os
+import sys
 import traceback
 import webbrowser
 import zipfile
@@ -13,7 +14,11 @@ PORT = 5050
 
 app = Flask(__name__)
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
+# exe로 실행하면 __file__은 임시 폴더라서, exe가 있는 폴더에 결과를 저장한다
+if getattr(sys, "frozen", False):
+    base_dir = os.path.dirname(sys.executable)
+else:
+    base_dir = os.path.dirname(os.path.abspath(__file__))
 output_dir = os.path.join(base_dir, OUTPUT_DIR_NAME)
 os.makedirs(output_dir, exist_ok=True)
 error_log_path = os.path.join(base_dir, "error.log")
